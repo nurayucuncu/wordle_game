@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">wordle</string>
+    <string name="msg_not_enough_letters">Not enough letters</string>
+    <string name="msg_not_in_list">Not in word list</string>
+    <string name="result_won">Congratulations, you got it!</string>
+    <string name="result_lost">The word was %1$s</string>
+    <string name="new_game">New Game</string>
+    <string name="key_enter">ENTER</string>
+    <string name="key_delete">DEL</string>
+    <string name="language_turkish" translatable="false">Türkçe</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="word_length">%1$d letters</string>
+    <string name="msg_hard_mode">Revealed hints must be used</string>
+    <string name="close">Close</string>
+    <string name="help_title">How to Play</string>
+    <string name="help_goal">Guess the word in 6 tries.</string>
+    <string name="help_valid">Each guess must be a valid word of the chosen length. Press ENTER to submit.</string>
+    <string name="help_colors">After each guess, the tile colors show how close your guess was.</string>
+    <string name="help_correct">%1$s is in the word and in the correct spot.</string>
+    <string name="help_present">%1$s is in the word but in the wrong spot.</string>
+    <string name="help_absent">%1$s is not in the word.</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_hard_mode">Hard Mode</string>
+    <string name="settings_hard_mode_desc">Any revealed hints must be used in later guesses</string>
+    <string name="settings_dark_theme">Dark Theme</string>
+    <string name="settings_color_blind">Color Blind Mode</string>
+    <string name="settings_color_blind_desc">High contrast colors</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="msg_not_enough_letters">Harf sayısı yetersiz</string>
+    <string name="msg_not_in_list">Sözlükte böyle bir kelime yok</string>
+    <string name="result_won">Tebrikler, bildin!</string>
+    <string name="result_lost">Kelime: %1$s</string>
+    <string name="new_game">Yeni Oyun</string>
+    <string name="key_enter">GİR</string>
+    <string name="key_delete">SİL</string>
+    <string name="word_length">%1$d harf</string>
+    <string name="msg_hard_mode">Bulunan ipuçlarını kullanmalısın</string>
+    <string name="close">Kapat</string>
+    <string name="help_title">Nasıl Oynanır</string>
+    <string name="help_goal">Kelimeyi 6 denemede bul.</string>
+    <string name="help_valid">Her tahmin seçilen uzunlukta geçerli bir kelime olmalı. Göndermek için GİR\'e bas.</string>
+    <string name="help_colors">Her tahminden sonra kutuların rengi, tahmininin ne kadar yakın olduğunu gösterir.</string>
+    <string name="help_correct">%1$s harfi kelimede var ve doğru yerde.</string>
+    <string name="help_present">%1$s harfi kelimede var ama yanlış yerde.</string>
+    <string name="help_absent">%1$s harfi kelimede yok.</string>
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_hard_mode">Zor Mod</string>
+    <string name="settings_hard_mode_desc">Bulunan ipuçları sonraki tahminlerde kullanılmalı</string>
+    <string name="settings_dark_theme">Koyu Tema</string>
+    <string name="settings_color_blind">Renk Körü Modu</string>
+    <string name="settings_color_blind_desc">Yüksek kontrastlı renkler</string>
+</resources>
