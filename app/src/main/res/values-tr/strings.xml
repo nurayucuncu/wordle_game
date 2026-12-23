@@ -23,4 +23,22 @@
     <string name="settings_dark_theme">Koyu Tema</string>
     <string name="settings_color_blind">Renk Körü Modu</string>
     <string name="settings_color_blind_desc">Yüksek kontrastlı renkler</string>
+    <string name="auth_sign_in">Giriş Yap</string>
+    <string name="auth_sign_up">Kayıt Ol</string>
+    <string name="auth_username">Kullanıcı adı</string>
+    <string name="auth_email">E-posta</string>
+    <string name="auth_password">Şifre</string>
+    <string name="auth_go_sign_up">Hesabın yok mu? Kayıt ol</string>
+    <string name="auth_go_sign_in">Hesabın var mı? Giriş yap</string>
+    <string name="auth_sign_out">Çıkış Yap</string>
+    <string name="auth_error_empty">Tüm alanları doldur</string>
+    <string name="auth_error_credentials">E-posta veya şifre geçersiz</string>
+    <string name="auth_error_weak_password">Şifre en az 6 karakter olmalı</string>
+    <string name="auth_error_email_used">Bu e-posta zaten kayıtlı</string>
+    <string name="auth_error_network">İnternet bağlantısı yok</string>
+    <string name="auth_error_unknown">Bir sorun oluştu, tekrar dene</string>
+    <string name="auth_verify_sent">E-postana bir link gönderdik. Linke tıkla, sonra giriş yap. Spam klasörüne de bak.</string>
+    <string name="auth_error_not_verified">Önce e-postanı doğrula. Linki tekrar gönderdik.</string>
+    <string name="auth_show">Göster</string>
+    <string name="auth_hide">Gizle</string>
 </resources>

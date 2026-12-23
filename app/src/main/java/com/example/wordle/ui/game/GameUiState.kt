@@ -16,7 +16,7 @@ data class GameUiState(
     val rows: List<GuessRow> = emptyRows(wordLength),
     val keyStates: Map<Char, LetterState> = emptyMap(),
     val status: GameStatus = GameStatus.PLAYING,
-    @StringRes val message: Int? = null,
+    @param:StringRes val message: Int? = null,
     val answer: String? = null,
     val showHelp: Boolean = false,
     val showSettings: Boolean = false

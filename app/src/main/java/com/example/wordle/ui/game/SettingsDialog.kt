@@ -26,6 +26,8 @@ fun SettingsDialog(
     onHardModeChange: (Boolean) -> Unit,
     onDarkThemeChange: (Boolean) -> Unit,
     onColorBlindChange: (Boolean) -> Unit,
+    username: String,
+    onSignOut: () -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -58,6 +60,14 @@ fun SettingsDialog(
                     checked = settings.colorBlind,
                     onCheckedChange = onColorBlindChange
                 )
+                HorizontalDivider()
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(username, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                    TextButton(onClick = onSignOut) { Text(stringResource(R.string.auth_sign_out)) }
+                }
             }
         }
     )

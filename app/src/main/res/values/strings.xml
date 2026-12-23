@@ -25,4 +25,22 @@
     <string name="settings_dark_theme">Dark Theme</string>
     <string name="settings_color_blind">Color Blind Mode</string>
     <string name="settings_color_blind_desc">High contrast colors</string>
+    <string name="auth_sign_in">Sign In</string>
+    <string name="auth_sign_up">Sign Up</string>
+    <string name="auth_username">Username</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_password">Password</string>
+    <string name="auth_go_sign_up">No account? Sign up</string>
+    <string name="auth_go_sign_in">Already have an account? Sign in</string>
+    <string name="auth_sign_out">Sign Out</string>
+    <string name="auth_error_empty">Fill in all fields</string>
+    <string name="auth_error_credentials">Invalid email or password</string>
+    <string name="auth_error_weak_password">Password must be at least 6 characters</string>
+    <string name="auth_error_email_used">This email is already registered</string>
+    <string name="auth_error_network">No internet connection</string>
+    <string name="auth_error_unknown">Something went wrong, try again</string>
+    <string name="auth_verify_sent">We sent a link to your email. Tap it, then sign in. Check spam too.</string>
+    <string name="auth_error_not_verified">Verify your email first. We sent the link again.</string>
+    <string name="auth_show">Show</string>
+    <string name="auth_hide">Hide</string>
 </resources>

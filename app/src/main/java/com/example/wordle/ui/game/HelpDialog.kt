@@ -20,7 +20,7 @@ import com.example.wordle.model.LetterState
 private data class HelpExample(
     val row: GuessRow,
     val letter: Char,
-    @StringRes val descriptionRes: Int
+    @param:StringRes val descriptionRes: Int
 )
 
 private fun example(word: String, index: Int, state: LetterState, @StringRes res: Int) =
