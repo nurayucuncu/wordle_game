@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">wordle</string>
+    <string name="app_name">Nunidle</string>
     <string name="msg_not_enough_letters">Not enough letters</string>
     <string name="msg_not_in_list">Not in word list</string>
     <string name="result_won">Congratulations, you got it!</string>

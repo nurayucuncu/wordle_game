@@ -45,7 +45,7 @@ fun AuthScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text("WORDLE", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+        Text("NUNIDLE", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
         Text(title, style = MaterialTheme.typography.titleMedium)
 
         if (uiState.isSignUp) {

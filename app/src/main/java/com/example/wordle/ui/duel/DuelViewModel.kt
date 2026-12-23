@@ -7,6 +7,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.wordle.R
 import com.example.wordle.data.RoomRepository
+import com.example.wordle.data.StatsRepository
 import com.example.wordle.data.WordRepository
 import com.example.wordle.model.DuelPhase
 import com.example.wordle.model.DuelResult
@@ -25,7 +26,8 @@ import kotlinx.coroutines.launch
 
 class DuelViewModel(
     private val roomRepository: RoomRepository,
-    private val wordRepository: WordRepository
+    private val wordRepository: WordRepository,
+    private val statsRepository: StatsRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(DuelUiState())
@@ -61,7 +63,16 @@ class DuelViewModel(
             input = ""
             roomRepository.resetPlayers(newRoom.code, listOf(roomRepository.myId))
         }
+
+        val oldPhase = _uiState.value.phase
         refresh(_uiState.value.message)
+        val state = _uiState.value
+
+        // Sonucu yalnızca oyun gözümüzün önünde bittiyse, bir kez kaydet
+        val wasPlaying = oldPhase == DuelPhase.PLAYING || oldPhase == DuelPhase.WAIT_FINISH
+        if (wasPlaying && state.phase == DuelPhase.FINISHED) {
+            state.result?.let { statsRepository.recordDuel(it) }
+        }
     }
 
     fun onLetter(letter: Char) {
@@ -87,8 +98,9 @@ class DuelViewModel(
         checkJob = viewModelScope.launch {
             if (wordRepository.isValidWord(word, currentRoom.language)) {
                 input = ""
+                // Ekran, veritabanından gelen güncellemeyle yenilenir
+                _uiState.value = _uiState.value.copy(message = null)
                 send(currentRoom.code, word)
-                refresh(null)
             } else {
                 refresh(R.string.msg_not_in_list)
             }
@@ -196,7 +208,7 @@ class DuelViewModel(
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val app = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY]!!
-                DuelViewModel(RoomRepository(), WordRepository(app))
+                DuelViewModel(RoomRepository(), WordRepository(app), StatsRepository())
             }
         }
     }

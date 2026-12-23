@@ -30,6 +30,8 @@ import com.example.wordle.ui.room.JoinRoomScreen
 import com.example.wordle.ui.room.LobbyScreen
 import com.example.wordle.ui.room.MenuScreen
 import com.example.wordle.ui.room.RoomViewModel
+import com.example.wordle.ui.stats.StatsScreen
+import com.example.wordle.ui.stats.StatsViewModel
 import com.example.wordle.ui.theme.WordleTheme
 
 class MainActivity : ComponentActivity() {
@@ -37,6 +39,7 @@ class MainActivity : ComponentActivity() {
     private val authViewModel: AuthViewModel by viewModels { AuthViewModel.Factory }
     private val roomViewModel: RoomViewModel by viewModels { RoomViewModel.Factory }
     private val duelViewModel: DuelViewModel by viewModels { DuelViewModel.Factory }
+    private val statsViewModel: StatsViewModel by viewModels { StatsViewModel.Factory }
     private val viewModel: GameViewModel by viewModels { GameViewModel.Factory }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -46,6 +49,7 @@ class MainActivity : ComponentActivity() {
             val authState by authViewModel.uiState.collectAsStateWithLifecycle()
             val roomState by roomViewModel.uiState.collectAsStateWithLifecycle()
             val duelState by duelViewModel.uiState.collectAsStateWithLifecycle()
+            val stats by statsViewModel.uiState.collectAsStateWithLifecycle()
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             val settings by viewModel.settings.collectAsStateWithLifecycle()
             val isDarkTheme = settings.darkTheme ?: isSystemInDarkTheme()
@@ -83,6 +87,10 @@ class MainActivity : ComponentActivity() {
                                     onSingleClick = roomViewModel::onSingleClick,
                                     onCreateClick = roomViewModel::onCreateClick,
                                     onJoinClick = roomViewModel::onJoinClick,
+                                    onStatsClick = {
+                                        statsViewModel.load()
+                                        roomViewModel.onStatsClick()
+                                    },
                                     onSettingsClick = viewModel::onSettingsClick,
                                     modifier = screenModifier
                                 )
@@ -132,6 +140,12 @@ class MainActivity : ComponentActivity() {
                                     onDelete = duelViewModel::onDelete,
                                     onEnter = duelViewModel::onEnter,
                                     onRematch = duelViewModel::onRematch,
+                                    onBack = roomViewModel::onBack,
+                                    modifier = screenModifier
+                                )
+
+                                AppScreen.STATS -> StatsScreen(
+                                    stats = stats,
                                     onBack = roomViewModel::onBack,
                                     modifier = screenModifier
                                 )

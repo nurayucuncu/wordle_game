@@ -6,7 +6,7 @@ import com.example.wordle.model.GameLanguage
 import com.example.wordle.model.GameRules
 import com.example.wordle.model.Room
 
-enum class AppScreen { MENU, SINGLE, CREATE, JOIN, LOBBY, DUEL }
+enum class AppScreen { MENU, SINGLE, CREATE, JOIN, LOBBY, DUEL, STATS }
 
 @Immutable
 data class RoomUiState(

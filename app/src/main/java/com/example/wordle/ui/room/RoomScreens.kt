@@ -31,16 +31,18 @@ fun MenuScreen(
     onSingleClick: () -> Unit,
     onCreateClick: () -> Unit,
     onJoinClick: () -> Unit,
+    onStatsClick: () -> Unit,
     onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     CenteredColumn(modifier) {
-        Text("WORDLE", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+        Text("NUNIDLE", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
         Text(stringResource(R.string.menu_hello, username))
         ErrorText(error)
         MenuButton(stringResource(R.string.menu_single), onSingleClick)
         MenuButton(stringResource(R.string.menu_create), onCreateClick)
         MenuButton(stringResource(R.string.menu_join), onJoinClick)
+        TextButton(onClick = onStatsClick) { Text(stringResource(R.string.stats_title)) }
         TextButton(onClick = onSettingsClick) { Text(stringResource(R.string.settings_title)) }
     }
 }

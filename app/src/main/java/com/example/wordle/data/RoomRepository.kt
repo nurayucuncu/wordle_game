@@ -8,11 +8,11 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.FirebaseDatabase
+import com.google.firebase.database.ServerValue
 import com.google.firebase.database.ValueEventListener
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
-import com.google.firebase.database.ServerValue
 import kotlinx.coroutines.flow.callbackFlow
 
 class RoomRepository {
@@ -20,7 +20,7 @@ class RoomRepository {
     private val auth = FirebaseAuth.getInstance()
     private val rooms = FirebaseDatabase.getInstance().getReference("rooms")
 
-     val myId: String get() = auth.currentUser?.uid.orEmpty()
+    val myId: String get() = auth.currentUser?.uid.orEmpty()
     private val myName: String get() = auth.currentUser?.displayName.orEmpty()
 
     // Oda kodunu döner, kurulamazsa null
@@ -74,6 +74,7 @@ class RoomRepository {
         ref.addValueEventListener(listener)
         awaitClose { ref.removeEventListener(listener) }
     }
+
     fun setWord(code: String, word: String) {
         rooms.child(code).child("players").child(myId).child("word").setValue(word)
     }
@@ -94,6 +95,7 @@ class RoomRepository {
         }
         rooms.child(code).child("players").updateChildren(changes)
     }
+
     // Odayı kuran çıkarsa oda silinir, diğer oyuncu çıkarsa sadece kendisi silinir
     suspend fun leaveRoom(code: String) {
         try {

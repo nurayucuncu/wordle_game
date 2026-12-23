@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_title">İstatistikler</string>
+    <string name="stats_played">Oynanan</string>
+    <string name="stats_win_rate">Kazanma</string>
+    <string name="stats_streak">Seri</string>
+    <string name="stats_distribution">Tahmin dağılımı</string>
+    <string name="stats_duel">Düello</string>
+    <string name="stats_won">Kazandın</string>
+    <string name="stats_lost">Kaybettin</string>
+    <string name="stats_draw">Berabere</string>
+    <string name="stats_percent">%%%1$d</string>
+</resources>

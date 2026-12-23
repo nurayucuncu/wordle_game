@@ -7,6 +7,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.wordle.R
 import com.example.wordle.data.SettingsRepository
+import com.example.wordle.data.StatsRepository
 import com.example.wordle.data.WordRepository
 import com.example.wordle.model.GameLanguage
 import com.example.wordle.model.GameRules
@@ -32,6 +33,7 @@ import java.util.Locale
 class GameViewModel(
     private val repository: WordRepository,
     private val settingsRepository: SettingsRepository,
+    private val statsRepository: StatsRepository,
     initialLanguage: GameLanguage
 ) : ViewModel() {
 
@@ -169,6 +171,9 @@ class GameViewModel(
                     answer = if (status == GameStatus.LOST) targetWord else null
                 )
             }
+            if (status != GameStatus.PLAYING) {
+                statsRepository.recordSingleGame(status == GameStatus.WON, submittedRows.size)
+            }
             isChecking = false
         }
     }
@@ -215,7 +220,12 @@ class GameViewModel(
                 val defaultLanguage =
                     if (Locale.getDefault().language == "tr") GameLanguage.TURKISH
                     else GameLanguage.ENGLISH
-                GameViewModel(WordRepository(app), SettingsRepository(app), defaultLanguage)
+                GameViewModel(
+                    WordRepository(app),
+                    SettingsRepository(app),
+                    StatsRepository(),
+                    defaultLanguage
+                )
             }
         }
     }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_title">Statistics</string>
+    <string name="stats_played">Played</string>
+    <string name="stats_win_rate">Win rate</string>
+    <string name="stats_streak">Streak</string>
+    <string name="stats_distribution">Guess distribution</string>
+    <string name="stats_duel">Duel</string>
+    <string name="stats_won">Won</string>
+    <string name="stats_lost">Lost</string>
+    <string name="stats_draw">Draw</string>
+    <string name="stats_percent">%1$d%%</string>
+</resources>

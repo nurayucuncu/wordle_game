@@ -32,6 +32,8 @@ class RoomViewModel(
 
     fun onJoinClick() = openScreen(AppScreen.JOIN)
 
+    fun onStatsClick() = openScreen(AppScreen.STATS)
+
     private fun openScreen(screen: AppScreen) =
         _uiState.update { it.copy(screen = screen, codeInput = "", error = null) }
 

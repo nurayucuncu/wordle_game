@@ -50,7 +50,7 @@ fun GameScreen(
                 Text("←", fontSize = 22.sp, fontWeight = FontWeight.Bold)
             }
             Text(
-                text = "WORDLE",
+                text = "NUNIDLE",
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.align(Alignment.Center)
