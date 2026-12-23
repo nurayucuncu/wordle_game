@@ -75,7 +75,7 @@ class AuthRepository {
 private class EmailNotVerifiedException : Exception()
 
 // Firebase işlemini coroutine içinde beklemeyi sağlar
-private suspend fun <T> Task<T>.awaitResult(): T? = suspendCancellableCoroutine { cont ->
+ suspend fun <T> Task<T>.awaitResult(): T? = suspendCancellableCoroutine { cont ->
     addOnCompleteListener { task ->
         if (task.isSuccessful) cont.resume(task.result)
         else cont.resumeWithException(task.exception ?: IllegalStateException())

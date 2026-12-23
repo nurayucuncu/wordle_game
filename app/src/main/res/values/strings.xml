@@ -43,4 +43,24 @@
     <string name="auth_error_not_verified">Verify your email first. We sent the link again.</string>
     <string name="auth_show">Show</string>
     <string name="auth_hide">Hide</string>
+    <string name="menu_hello">Hello, %1$s</string>
+    <string name="menu_single">Single Player</string>
+    <string name="menu_create">Create Room</string>
+    <string name="menu_join">Join Room</string>
+    <string name="room_code">Room code</string>
+    <string name="room_share">Give this code to your friend</string>
+    <string name="room_waiting">Waiting for opponent…</string>
+    <string name="room_ready">Both players are here!</string>
+    <string name="room_leave">Back</string>
+    <string name="room_error_not_found">Room not found</string>
+    <string name="room_error_full">This room is full</string>
+    <string name="room_error_connection">Connection failed, try again</string>
+    <string name="room_closed">The room was closed</string>
+    <string name="duel_choose">Write a secret word for %1$s</string>
+    <string name="duel_waiting_word">%1$s is choosing a word…</string>
+    <string name="duel_waiting_finish">You finished! %1$s is still playing…</string>
+    <string name="duel_win">You won! 🎉</string>
+    <string name="duel_lose">%1$s won</string>
+    <string name="duel_draw">It\'s a draw</string>
+    <string name="duel_rematch">Play Again</string>
 </resources>

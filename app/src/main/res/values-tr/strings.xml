@@ -41,4 +41,24 @@
     <string name="auth_error_not_verified">Önce e-postanı doğrula. Linki tekrar gönderdik.</string>
     <string name="auth_show">Göster</string>
     <string name="auth_hide">Gizle</string>
+    <string name="menu_hello">Merhaba, %1$s</string>
+    <string name="menu_single">Tek Kişilik</string>
+    <string name="menu_create">Oda Kur</string>
+    <string name="menu_join">Odaya Katıl</string>
+    <string name="room_code">Oda kodu</string>
+    <string name="room_share">Bu kodu arkadaşına ver</string>
+    <string name="room_waiting">Rakip bekleniyor…</string>
+    <string name="room_ready">İki oyuncu da hazır!</string>
+    <string name="room_leave">Geri</string>
+    <string name="room_error_not_found">Oda bulunamadı</string>
+    <string name="room_error_full">Bu oda dolu</string>
+    <string name="room_error_connection">Bağlantı kurulamadı, tekrar dene</string>
+    <string name="room_closed">Oda kapatıldı</string>
+    <string name="duel_choose">%1$s için gizli bir kelime yaz</string>
+    <string name="duel_waiting_word">%1$s kelimesini seçiyor…</string>
+    <string name="duel_waiting_finish">Sen bitirdin! %1$s hâlâ oynuyor…</string>
+    <string name="duel_win">Kazandın! 🎉</string>
+    <string name="duel_lose">%1$s kazandı</string>
+    <string name="duel_draw">Berabere</string>
+    <string name="duel_rematch">Tekrar Oyna</string>
 </resources>

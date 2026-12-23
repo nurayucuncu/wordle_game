@@ -34,6 +34,7 @@ fun GameScreen(
     onLanguageChange: (GameLanguage) -> Unit,
     onLengthDecrease: () -> Unit,
     onLengthIncrease: () -> Unit,
+    onBack: () -> Unit,
     onHelpClick: () -> Unit,
     onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -45,8 +46,8 @@ fun GameScreen(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
-            TextButton(onClick = onHelpClick, modifier = Modifier.align(Alignment.CenterStart)) {
-                Text("?", fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            TextButton(onClick = onBack, modifier = Modifier.align(Alignment.CenterStart)) {
+                Text("←", fontSize = 22.sp, fontWeight = FontWeight.Bold)
             }
             Text(
                 text = "WORDLE",
@@ -54,8 +55,13 @@ fun GameScreen(
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.align(Alignment.Center)
             )
-            TextButton(onClick = onSettingsClick, modifier = Modifier.align(Alignment.CenterEnd)) {
-                Text("⚙", fontSize = 22.sp)
+            Row(modifier = Modifier.align(Alignment.CenterEnd)) {
+                TextButton(onClick = onHelpClick) {
+                    Text("?", fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                }
+                TextButton(onClick = onSettingsClick) {
+                    Text("⚙", fontSize = 22.sp)
+                }
             }
         }
         LanguageSelector(selected = uiState.language, onSelect = onLanguageChange)
@@ -83,7 +89,7 @@ fun GameScreen(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun LanguageSelector(
+ fun LanguageSelector(
     selected: GameLanguage,
     onSelect: (GameLanguage) -> Unit,
     modifier: Modifier = Modifier
@@ -109,7 +115,7 @@ private fun LanguageSelector(
 }
 
 @Composable
-private fun LengthSelector(
+fun LengthSelector(
     length: Int,
     canDecrease: Boolean,
     canIncrease: Boolean,
