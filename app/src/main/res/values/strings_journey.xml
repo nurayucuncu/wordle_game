@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journey_title">Journey</string>
+    <string name="journey_info">Start with 3 letters. Every word you solve adds one more letter. Miss one and you start over!</string>
+    <string name="journey_best">Record: level %1$d / %2$d</string>
+    <string name="journey_start">Start</string>
+    <string name="journey_continue">Continue: level %1$d</string>
+    <string name="journey_level">Level %1$d / %2$d</string>
+    <string name="journey_next">Next level</string>
+    <string name="journey_restart">Start over</string>
+    <string name="journey_passed">Level passed!</string>
+    <string name="journey_failed">The journey ends here</string>
+    <string name="journey_completed">You finished the journey!</string>
+    <string name="journey_new_record">New record!</string>
+    <string name="journey_restart_question">Go back to level 1? Your record stays and you can choose the language again.</string>
+    <string name="journey_cancel">Cancel</string>
+</resources>

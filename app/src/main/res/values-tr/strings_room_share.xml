@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="room_share_button">Kodu paylaş</string>
+    <string name="room_share_text">Nunidle\'da düelloya gel! Oda kodu: %1$s</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journey_title">Yolculuk</string>
+    <string name="journey_info">3 harfle başla. Bildiğin her kelimede harf sayısı bir artar. Bilemezsen baştan başlarsın!</string>
+    <string name="journey_best">Rekor: %1$d / %2$d. seviye</string>
+    <string name="journey_start">Başla</string>
+    <string name="journey_continue">Devam et: %1$d. seviye</string>
+    <string name="journey_level">Seviye %1$d / %2$d</string>
+    <string name="journey_next">Sonraki seviye</string>
+    <string name="journey_restart">Baştan başla</string>
+    <string name="journey_passed">Seviyeyi geçtin!</string>
+    <string name="journey_failed">Yolculuk burada bitti</string>
+    <string name="journey_completed">Yolculuğu tamamladın!</string>
+    <string name="journey_new_record">Yeni rekor!</string>
+    <string name="journey_restart_question">1. seviyeye dönülsün mü? Rekorun kalır, dili yeniden seçebilirsin.</string>
+    <string name="journey_cancel">Vazgeç</string>
+</resources>

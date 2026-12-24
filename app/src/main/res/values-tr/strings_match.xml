@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="match_round">Raund %1$d / %2$d</string>
+    <string name="match_score">Sen %1$d - %2$d %3$s</string>
+    <string name="match_won">Maçı kazandın!</string>
+    <string name="match_lost">Maçı %1$s kazandı</string>
+    <string name="match_draw">Maç berabere bitti</string>
+    <string name="match_next_round">Sonraki raund</string>
+    <string name="match_new">Yeni maç</string>
+</resources>

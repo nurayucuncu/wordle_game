@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="invite_title">Arkadaşını davet et</string>
+    <string name="invite_send">Davet et</string>
+    <string name="invite_again">Tekrar davet et</string>
+    <string name="invite_incoming_title">Düello daveti</string>
+    <string name="invite_incoming">%1$s seni düelloya davet ediyor!</string>
+    <string name="invite_accept">Katıl</string>
+    <string name="invite_reject">Reddet</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="invite_title">Invite a friend</string>
+    <string name="invite_send">Invite</string>
+    <string name="invite_again">Invite again</string>
+    <string name="invite_incoming_title">Duel invite</string>
+    <string name="invite_incoming">%1$s is inviting you to a duel!</string>
+    <string name="invite_accept">Join</string>
+    <string name="invite_reject">Decline</string>
+</resources>

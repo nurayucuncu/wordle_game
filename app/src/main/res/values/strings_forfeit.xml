@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="forfeit_leave_question">If you leave before the match ends, you lose it. Leave anyway?</string>
+    <string name="forfeit_leave_offline">%1$s lost connection. If you leave now, you win the match.</string>
+    <string name="forfeit_leave">Leave</string>
+    <string name="forfeit_stay">Keep playing</string>
+    <string name="forfeit_ok">OK</string>
+    <string name="forfeit_offline">%1$s lost connection</string>
+    <string name="forfeit_opponent_left">Your opponent left. You won the match!</string>
+    <string name="forfeit_disconnected">Your connection dropped and your opponent left. You lost the match.</string>
+    <string name="forfeit_abandoned">The match you left unfinished was counted as a loss.</string>
+</resources>

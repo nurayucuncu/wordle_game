@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -17,15 +19,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.wordle.R
+import com.example.wordle.model.GameLanguage
 import com.example.wordle.model.GameSettings
 
 @Composable
 fun SettingsDialog(
     settings: GameSettings,
     isDarkTheme: Boolean,
+    appLanguage: GameLanguage,
     onHardModeChange: (Boolean) -> Unit,
     onDarkThemeChange: (Boolean) -> Unit,
     onColorBlindChange: (Boolean) -> Unit,
+    onAppLanguageChange: (GameLanguage) -> Unit,
     username: String,
     onSignOut: () -> Unit,
     onDismiss: () -> Unit,
@@ -39,7 +44,15 @@ fun SettingsDialog(
         },
         title = { Text(stringResource(R.string.settings_title), fontWeight = FontWeight.Bold) },
         text = {
-            Column {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                Column(modifier = Modifier.padding(vertical = 12.dp)) {
+                    Text(
+                        stringResource(R.string.settings_app_language),
+                        fontWeight = FontWeight.Bold
+                    )
+                    LanguageSelector(selected = appLanguage, onSelect = onAppLanguageChange)
+                }
+                HorizontalDivider()
                 SettingRow(
                     title = stringResource(R.string.settings_hard_mode),
                     description = stringResource(R.string.settings_hard_mode_desc),

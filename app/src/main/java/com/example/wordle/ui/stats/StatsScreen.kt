@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,7 +14,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -39,7 +39,7 @@ fun StatsScreen(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(24.dp),
+            .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -49,35 +49,55 @@ fun StatsScreen(
             fontWeight = FontWeight.Bold
         )
 
-        Text(stringResource(R.string.menu_single), style = MaterialTheme.typography.titleMedium)
-        Row(modifier = Modifier.fillMaxWidth()) {
-            StatItem(stats.singlePlayed.toString(), stringResource(R.string.stats_played), Modifier.weight(1f))
-            StatItem(stringResource(R.string.stats_percent, stats.singleWinRate), stringResource(R.string.stats_win_rate), Modifier.weight(1f))
-            StatItem(stats.singleStreak.toString(), stringResource(R.string.stats_streak), Modifier.weight(1f))
-        }
+        StatsPanel {
+            Text(stringResource(R.string.stats_player), style = MaterialTheme.typography.titleMedium)
+            Row(modifier = Modifier.fillMaxWidth()) {
+                StatItem(stats.singlePlayed.toString(), stringResource(R.string.stats_played), Modifier.weight(1f))
+                StatItem(stringResource(R.string.stats_percent, stats.singleWinRate), stringResource(R.string.stats_win_rate), Modifier.weight(1f))
+                StatItem(stats.singleStreak.toString(), stringResource(R.string.stats_streak), Modifier.weight(1f))
+            }
 
-        Text(stringResource(R.string.stats_distribution))
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            stats.guessCounts.forEachIndexed { index, count ->
-                DistributionRow(
-                    label = (index + 1).toString(),
-                    count = count,
-                    fraction = stats.guessFractions[index]
-                )
+            Text(stringResource(R.string.stats_distribution))
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                stats.guessCounts.forEachIndexed { index, count ->
+                    DistributionRow(
+                        label = (index + 1).toString(),
+                        count = count,
+                        fraction = stats.guessFractions[index]
+                    )
+                }
             }
         }
 
-        HorizontalDivider()
-        Text(stringResource(R.string.stats_duel), style = MaterialTheme.typography.titleMedium)
-        Row(modifier = Modifier.fillMaxWidth()) {
-            StatItem(stats.duelPlayed.toString(), stringResource(R.string.stats_played), Modifier.weight(1f))
-            StatItem(stats.duelWon.toString(), stringResource(R.string.stats_won), Modifier.weight(1f))
-            StatItem(stats.duelLost.toString(), stringResource(R.string.stats_lost), Modifier.weight(1f))
-            StatItem(stats.duelDraw.toString(), stringResource(R.string.stats_draw), Modifier.weight(1f))
+        StatsPanel {
+            Text(stringResource(R.string.stats_duel), style = MaterialTheme.typography.titleMedium)
+            Row(modifier = Modifier.fillMaxWidth()) {
+                StatItem(stats.duelPlayed.toString(), stringResource(R.string.stats_played), Modifier.weight(1f))
+                StatItem(stats.duelWon.toString(), stringResource(R.string.stats_won), Modifier.weight(1f))
+                StatItem(stats.duelLost.toString(), stringResource(R.string.stats_lost), Modifier.weight(1f))
+                StatItem(stats.duelDraw.toString(), stringResource(R.string.stats_draw), Modifier.weight(1f))
+            }
         }
 
         TextButton(onClick = onBack) { Text(stringResource(R.string.room_leave)) }
     }
+}
+
+// Bölümleri arka plandan ayıran yuvarlak köşeli kutu
+@Composable
+fun StatsPanel(
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(20.dp))
+            .padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        content = content
+    )
 }
 
 @Composable

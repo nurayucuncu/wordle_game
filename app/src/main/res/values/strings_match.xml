@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="match_round">Round %1$d / %2$d</string>
+    <string name="match_score">You %1$d - %2$d %3$s</string>
+    <string name="match_won">You won the match!</string>
+    <string name="match_lost">%1$s won the match</string>
+    <string name="match_draw">The match is a draw</string>
+    <string name="match_next_round">Next round</string>
+    <string name="match_new">New match</string>
+</resources>

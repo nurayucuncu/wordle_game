@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="forfeit_leave_question">Maç bitmeden çıkarsan kaybetmiş sayılırsın. Yine de çıkılsın mı?</string>
+    <string name="forfeit_leave_offline">%1$s bağlantısını kaybetti. Şimdi çıkarsan maçı sen kazanırsın.</string>
+    <string name="forfeit_leave">Çık</string>
+    <string name="forfeit_stay">Devam et</string>
+    <string name="forfeit_ok">Tamam</string>
+    <string name="forfeit_offline">%1$s bağlantısını kaybetti</string>
+    <string name="forfeit_opponent_left">Rakibin maçtan ayrıldı. Maçı kazandın!</string>
+    <string name="forfeit_disconnected">Bağlantın koptu ve rakibin ayrıldı. Maçı kaybettin.</string>
+    <string name="forfeit_abandoned">Yarım bıraktığın maç kayıp sayıldı.</string>
+</resources>

@@ -8,7 +8,9 @@ data class RoomPlayer(
     val name: String,
     val word: String? = null, // rakibi için seçtiği gizli kelime
     val guesses: List<String> = emptyList(),
-    val finishedAt: Long? = null
+    val finishedAt: Long? = null,
+    val score: MatchScore? = null, // maçın skoru, bu oyuncunun gözünden
+    val isOffline: Boolean = false
 )
 
 @Immutable

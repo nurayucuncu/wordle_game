@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="friends_title">Arkadaşlar</string>
+    <string name="friends_my_code">Arkadaş kodun</string>
+    <string name="friends_share">Kodu paylaş</string>
+    <string name="friends_share_text">Nunidle\'da beni ekle! Arkadaş kodum: %1$s</string>
+    <string name="friends_code">Arkadaşının kodu</string>
+    <string name="friends_add">Arkadaş ekle</string>
+    <string name="friends_added">Arkadaş eklendi</string>
+    <string name="friends_list">Arkadaşlarım</string>
+    <string name="friends_empty">Henüz arkadaşın yok. Kodunu paylaş ya da arkadaşının kodunu gir.</string>
+    <string name="friends_compare">Skor</string>
+    <string name="friends_versus">Sen ve %1$s</string>
+    <string name="friends_me">Sen</string>
+    <string name="friends_remove">Arkadaşlıktan çıkar</string>
+    <string name="friends_remove_question">%1$s arkadaşlarından çıkarılsın mı?</string>
+    <string name="friends_remove_yes">Çıkar</string>
+    <string name="friends_remove_no">Vazgeç</string>
+    <string name="friends_error_not_found">Bu kodla bir oyuncu bulunamadı</string>
+    <string name="friends_error_self">Bu senin kendi kodun</string>
+    <string name="friends_error_already">Zaten arkadaşsınız</string>
+    <string name="friends_versus_info">Birbirinize karşı oynadığınız düellolarda kazandıklarınız</string>
+    <string name="friends_my_win_rate">Kazanma oranın</string>
+    <string name="friends_no_duels">Henüz birbirinize karşı oynamadınız. Oda kur, kodu gönder!</string>
+</resources>

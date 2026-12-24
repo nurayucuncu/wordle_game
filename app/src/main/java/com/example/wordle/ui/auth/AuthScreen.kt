@@ -17,12 +17,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.example.wordle.R
-import androidx.compose.ui.text.input.VisualTransformation
+import com.example.wordle.ui.game.GameTitle
 
 @Composable
 fun AuthScreen(
@@ -45,7 +45,7 @@ fun AuthScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text("NUNIDLE", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+        GameTitle(modifier = Modifier.padding(bottom = 12.dp))
         Text(title, style = MaterialTheme.typography.titleMedium)
 
         if (uiState.isSignUp) {

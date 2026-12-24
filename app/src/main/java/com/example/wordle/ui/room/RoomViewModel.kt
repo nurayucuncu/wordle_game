@@ -28,11 +28,17 @@ class RoomViewModel(
 
     fun onSingleClick() = openScreen(AppScreen.SINGLE)
 
+    fun onJourneyClick() = openScreen(AppScreen.JOURNEY)
+
     fun onCreateClick() = openScreen(AppScreen.CREATE)
 
     fun onJoinClick() = openScreen(AppScreen.JOIN)
 
     fun onStatsClick() = openScreen(AppScreen.STATS)
+
+    fun onFriendsClick() = openScreen(AppScreen.FRIENDS)
+
+    fun onCompareClick() = openScreen(AppScreen.COMPARE)
 
     private fun openScreen(screen: AppScreen) =
         _uiState.update { it.copy(screen = screen, codeInput = "", error = null) }
@@ -76,6 +82,14 @@ class RoomViewModel(
         }
     }
 
+    // Kabul edilen davetteki odaya katılır, hata olursa Odaya Katıl ekranında görünür
+    fun onJoinInvite(code: String) {
+        if (_uiState.value.isLoading) return
+        openScreen(AppScreen.JOIN)
+        onCodeChange(code)
+        onJoinRoom()
+    }
+
     private suspend fun enterRoom(code: String) {
         repository.observeRoom(code).collect { room ->
             if (room == null) {
@@ -101,8 +115,12 @@ class RoomViewModel(
         }
     }
 
-    // Menüye döner, odadaysa odadan da çıkar
+    // Menüye döner, odadaysa odadan da çıkar. Karşılaştırmadan arkadaş listesine dönülür
     fun onBack() {
+        if (_uiState.value.screen == AppScreen.COMPARE) {
+            openScreen(AppScreen.FRIENDS)
+            return
+        }
         job?.cancel()
         val code = _uiState.value.room?.code
         _uiState.update {

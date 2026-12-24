@@ -38,7 +38,7 @@ fun DuelScreen(
     onLetter: (Char) -> Unit,
     onDelete: () -> Unit,
     onEnter: () -> Unit,
-    onRematch: () -> Unit,
+    onNextRound: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -53,12 +53,20 @@ fun DuelScreen(
             TextButton(onClick = onBack) {
                 Text("←", fontSize = 22.sp, fontWeight = FontWeight.Bold)
             }
+            Text(stringResource(R.string.match_round, uiState.round, uiState.totalRounds))
             Spacer(Modifier.weight(1f))
             Text(uiState.opponentName, fontWeight = FontWeight.Bold)
             Spacer(Modifier.size(8.dp))
             OpponentProgress(rows = uiState.opponentRows)
         }
 
+        MatchInfo(uiState = uiState)
+        if (uiState.isOpponentOffline) {
+            Text(
+                stringResource(R.string.forfeit_offline, uiState.opponentName),
+                color = MaterialTheme.colorScheme.error
+            )
+        }
         DuelStatus(uiState = uiState)
         GuessGrid(rows = uiState.rows, compact = uiState.compactCells)
         uiState.message?.let { Text(stringResource(it)) }
@@ -74,9 +82,40 @@ fun DuelScreen(
             )
         }
         if (uiState.phase == DuelPhase.FINISHED) {
-            Button(onClick = onRematch, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.duel_rematch))
+            Button(onClick = onNextRound, modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    stringResource(
+                        if (uiState.matchResult == null) R.string.match_next_round
+                        else R.string.match_new
+                    )
+                )
             }
+        }
+    }
+}
+
+// Maçın skoru ve maç bittiyse kazanan
+@Composable
+private fun MatchInfo(uiState: DuelUiState, modifier: Modifier = Modifier) {
+    val name = uiState.opponentName
+    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            stringResource(R.string.match_score, uiState.score.won, uiState.score.lost, name),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold
+        )
+        uiState.matchResult?.let { result ->
+            Text(
+                when (result) {
+                    DuelResult.WIN -> stringResource(R.string.match_won)
+                    DuelResult.LOSE -> stringResource(R.string.match_lost, name)
+                    DuelResult.DRAW -> stringResource(R.string.match_draw)
+                },
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+                textAlign = TextAlign.Center
+            )
         }
     }
 }
@@ -96,7 +135,8 @@ private fun DuelStatus(uiState: DuelUiState, modifier: Modifier = Modifier) {
         }
     }
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        text?.let {
+        // Maç bittiyse kazananı MatchInfo yazar
+        text?.takeIf { uiState.matchResult == null }?.let {
             Text(it, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
         }
         uiState.answer?.let { Text(stringResource(R.string.result_lost, it)) }

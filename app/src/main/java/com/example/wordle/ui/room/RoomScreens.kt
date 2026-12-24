@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -20,28 +21,36 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.wordle.R
+import com.example.wordle.model.Friend
 import com.example.wordle.model.GameLanguage
+import com.example.wordle.ui.game.GameTitle
 import com.example.wordle.ui.game.LanguageSelector
 import com.example.wordle.ui.game.LengthSelector
+import com.example.wordle.ui.invite.InviteFriendList
+import com.example.wordle.ui.invite.InviteUiState
 
 @Composable
 fun MenuScreen(
     username: String,
     error: Int?,
     onSingleClick: () -> Unit,
+    onJourneyClick: () -> Unit,
     onCreateClick: () -> Unit,
     onJoinClick: () -> Unit,
     onStatsClick: () -> Unit,
+    onFriendsClick: () -> Unit,
     onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     CenteredColumn(modifier) {
-        Text("NUNIDLE", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+        GameTitle(modifier = Modifier.padding(bottom = 12.dp))
         Text(stringResource(R.string.menu_hello, username))
         ErrorText(error)
         MenuButton(stringResource(R.string.menu_single), onSingleClick)
+        MenuButton(stringResource(R.string.journey_title), onJourneyClick)
         MenuButton(stringResource(R.string.menu_create), onCreateClick)
         MenuButton(stringResource(R.string.menu_join), onJoinClick)
+        TextButton(onClick = onFriendsClick) { Text(stringResource(R.string.friends_title)) }
         TextButton(onClick = onStatsClick) { Text(stringResource(R.string.stats_title)) }
         TextButton(onClick = onSettingsClick) { Text(stringResource(R.string.settings_title)) }
     }
@@ -100,6 +109,9 @@ fun JoinRoomScreen(
 @Composable
 fun LobbyScreen(
     uiState: RoomUiState,
+    inviteState: InviteUiState,
+    onShareCode: (String) -> Unit,
+    onInvite: (Friend, String) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -107,10 +119,18 @@ fun LobbyScreen(
     CenteredColumn(modifier) {
         Text(stringResource(R.string.room_share))
         Text(room.code, style = MaterialTheme.typography.displayLarge, fontWeight = FontWeight.Bold)
+        OutlinedButton(onClick = { onShareCode(room.code) }) {
+            Text(stringResource(R.string.room_share_button))
+        }
         Text(stringResource(R.string.word_length, room.wordLength))
         room.players.forEach { player -> Text(player.name, fontWeight = FontWeight.Bold) }
         Text(
             stringResource(if (uiState.isRoomFull) R.string.room_ready else R.string.room_waiting)
+        )
+        InviteFriendList(
+            friends = inviteState.friends,
+            invitedIds = inviteState.invitedIds,
+            onInvite = { friend -> onInvite(friend, room.code) }
         )
         TextButton(onClick = onBack) { Text(stringResource(R.string.room_leave)) }
     }

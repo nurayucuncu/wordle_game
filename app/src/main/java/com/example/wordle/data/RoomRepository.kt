@@ -1,6 +1,7 @@
 package com.example.wordle.data
 
 import com.example.wordle.model.GameLanguage
+import com.example.wordle.model.MatchScore
 import com.example.wordle.model.Room
 import com.example.wordle.model.RoomError
 import com.example.wordle.model.RoomPlayer
@@ -75,6 +76,40 @@ class RoomRepository {
         awaitClose { ref.removeEventListener(listener) }
     }
 
+    // Bağlantı durumunu izler. Bağlantı koparsa "offline" işaretini Firebase sunucusu koyar,
+    // böylece uygulama kapansa bile rakip bunu görür
+    fun observeConnection(code: String): Flow<Boolean> = callbackFlow {
+        val offline = rooms.child(code).child("players").child(myId).child("offline")
+        val connection = FirebaseDatabase.getInstance().getReference(".info/connected")
+        val listener = object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                val isConnected = snapshot.getValue(Boolean::class.java) == true
+                if (isConnected) {
+                    offline.onDisconnect().setValue(true)
+                    offline.removeValue()
+                }
+                trySend(isConnected)
+            }
+
+            override fun onCancelled(error: DatabaseError) {
+                close()
+            }
+        }
+        connection.addValueEventListener(listener)
+        awaitClose {
+            connection.removeEventListener(listener)
+            offline.onDisconnect().cancel()
+        }
+    }
+
+    suspend fun isPlayerInRoom(code: String, playerId: String): Boolean = try {
+        rooms.child(code).child("players").child(playerId).get().awaitResult()?.exists() == true
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        false
+    }
+
     fun setWord(code: String, word: String) {
         rooms.child(code).child("players").child(myId).child("word").setValue(word)
     }
@@ -85,13 +120,16 @@ class RoomRepository {
         rooms.child(code).child("players").child(myId).updateChildren(changes)
     }
 
-    // Yeni oyun için kelimeleri ve tahminleri temizler
-    fun resetPlayers(code: String, playerIds: List<String>) {
+    // Yeni raund için kelimeleri ve tahminleri temizler, skoru da aynı anda yazar
+    fun resetPlayers(code: String, playerIds: List<String>, score: MatchScore?) {
         val changes = mutableMapOf<String, Any?>()
         playerIds.forEach { id ->
             changes["$id/word"] = null
             changes["$id/guesses"] = null
             changes["$id/finishedAt"] = null
+        }
+        changes["$myId/score"] = score?.let {
+            mapOf("match" to it.match, "won" to it.won, "lost" to it.lost, "draw" to it.draw)
         }
         rooms.child(code).child("players").updateChildren(changes)
     }
@@ -129,10 +167,22 @@ class RoomRepository {
                     word = player.child("word").getValue(String::class.java),
                     guesses = player.child("guesses").children
                         .mapNotNull { it.getValue(String::class.java) },
-                    finishedAt = player.child("finishedAt").getValue(Long::class.java)
+                    finishedAt = player.child("finishedAt").getValue(Long::class.java),
+                    score = player.child("score").toScore(),
+                    isOffline = player.child("offline").exists()
                 )
             }
         }
         return Room(code, language, wordLength, players)
+    }
+
+    private fun DataSnapshot.toScore(): MatchScore? {
+        if (!exists()) return null
+        return MatchScore(
+            match = child("match").getValue(Int::class.java) ?: 1,
+            won = child("won").getValue(Int::class.java) ?: 0,
+            lost = child("lost").getValue(Int::class.java) ?: 0,
+            draw = child("draw").getValue(Int::class.java) ?: 0
+        )
     }
 }
