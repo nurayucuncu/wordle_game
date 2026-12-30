@@ -5,7 +5,6 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import com.example.wordle.model.LetterState
 
-// Renk körü modunun açık olup olmadığını tüm ekrana tek yerden iletir
 val LocalColorBlindMode = staticCompositionLocalOf { false }
 
 @Composable

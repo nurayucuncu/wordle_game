@@ -37,7 +37,7 @@ private const val LETTERS = "ABCÇDEFGHIİKLMNOÖPRSŞTUÜYZ"
 private val TILE_STATES = listOf(LetterState.CORRECT, LetterState.PRESENT, LetterState.ABSENT)
 
 private const val LETTER_COUNT = 34
-private const val LOOP_DURATION = 40_000 // büyütürsen harfler yavaşlar
+private const val LOOP_DURATION = 40_000
 private const val LETTER_ALPHA = 0.24f
 private const val MAX_ANGLE = 22f
 
@@ -46,17 +46,15 @@ private val GlowTeal = Color(0xFF1F9E89)
 private const val DARK_GLOW_ALPHA = 0.40f
 private const val LIGHT_GLOW_ALPHA = 0.22f
 
-// Dökülen tek bir harfin yeri, boyu ve hızı
 private data class FallingLetter(
     val letter: Char,
     val colorIndex: Int,
-    val x: Float,      // ekran genişliğine oranı
-    val start: Float,  // düşmeye başladığı nokta
-    val turns: Int,    // bir döngüde kaç kez düşer, büyükse hızlıdır
+    val x: Float,
+    val start: Float,
+    val turns: Int,
     val scale: Float
 )
 
-// Sabit başlangıç değeri sayesinde harfler her açılışta aynı düzende dökülür
 private fun createLetters(): List<FallingLetter> {
     val random = Random(7)
     return List(LETTER_COUNT) { i ->
@@ -71,7 +69,6 @@ private fun createLetters(): List<FallingLetter> {
     }
 }
 
-// Uygulamanın arka planı: menüde dökülen harfler, diğer ekranlarda köşe ışığı
 @Composable
 fun AppBackground(
     showLetters: Boolean,
@@ -83,7 +80,6 @@ fun AppBackground(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        // İki arka plan yumuşakça birbirine dönüşür
         Crossfade(targetState = showLetters, label = "background") { letters ->
             if (letters) FallingLetters(alpha = LETTER_ALPHA) else CornerGlow()
         }
@@ -91,7 +87,6 @@ fun AppBackground(
     }
 }
 
-// Sağ üstte mor, sol altta turkuaz hafif bir ışık. Ekranın ortası düz kalır.
 @Composable
 private fun CornerGlow(modifier: Modifier = Modifier) {
     val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
@@ -121,7 +116,6 @@ private fun FallingLetters(alpha: Float, modifier: Modifier = Modifier) {
 
     val fallingLetters = remember { createLetters() }
 
-    // Her harf bir kez ölçülür, her karede yeniden ölçülmez
     val texts = remember(textMeasurer) {
         val style = TextStyle(fontSize = 22.sp, fontWeight = FontWeight.Bold)
         LETTERS.toSet().associateWith { textMeasurer.measure(it.toString(), style) }
@@ -139,7 +133,6 @@ private fun FallingLetters(alpha: Float, modifier: Modifier = Modifier) {
         val distance = size.height + tile * 2
 
         fallingLetters.forEach { item ->
-            // Tam sayı tur attığı için animasyon başa dönünce sıçrama olmaz
             val position = (progress.value * item.turns + item.start) % 1f
             val center = Offset(item.x * size.width, position * distance - tile)
             val angle = MAX_ANGLE * sin(position * 2 * PI.toFloat())

@@ -12,7 +12,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.map
 
-// Davetler invites/{davet edilen}/{davet eden} altında durur
 class InviteRepository {
 
     private val auth = FirebaseAuth.getInstance()
@@ -26,17 +25,14 @@ class InviteRepository {
             .setValue(mapOf("name" to myName, "code" to code))
     }
 
-    // Oda kapanınca gönderdiğim daveti geri çeker
     fun withdraw(friendId: String) {
         root.child("invites/$friendId/$myId").removeValue()
     }
 
-    // Kabul ya da reddedilen daveti siler
     fun dismiss(invite: Invite) {
         root.child("invites/$myId/${invite.fromId}").removeValue()
     }
 
-    // Bana gelen davetleri canlı dinler, odası kapanmış olanları göstermez
     fun observeInvites(): Flow<List<Invite>> = observeAll().map { invites ->
         invites.filter { isRoomOpen(it) }
     }

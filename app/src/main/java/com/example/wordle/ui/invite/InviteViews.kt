@@ -22,7 +22,6 @@ import com.example.wordle.R
 import com.example.wordle.model.Friend
 import com.example.wordle.model.Invite
 
-// Bekleme odasında, davet edilebilecek arkadaşların listesi
 @Composable
 fun InviteFriendList(
     friends: List<Friend>,
@@ -68,7 +67,6 @@ fun InviteFriendList(
     }
 }
 
-// Davet gelince ekranda çıkan pencere
 @Composable
 fun IncomingInviteDialog(invite: Invite, onAccept: () -> Unit, onReject: () -> Unit) {
     AlertDialog(

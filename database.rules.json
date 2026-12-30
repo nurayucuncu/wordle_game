@@ -1,0 +1,59 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "profile": {
+          ".read": "auth != null && root.child('friends').child($uid).child(auth.uid).exists()"
+        }
+      }
+    },
+    "rooms": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!data.exists() && newData.child('hostId').val() === auth.uid) || (data.child('hostId').val() === auth.uid && !newData.exists()))",
+        "wordLength": {
+          ".validate": "newData.isNumber() && newData.val() >= 3 && newData.val() <= 11"
+        },
+        "players": {
+          "$playerId": {
+            ".write": "auth != null && auth.uid === $playerId && root.child('rooms').child($code).child('hostId').exists()",
+            "word": {
+              ".write": "auth != null && !newData.exists() && root.child('rooms').child($code).child('players').child(auth.uid).exists()"
+            },
+            "guesses": {
+              ".write": "auth != null && !newData.exists() && root.child('rooms').child($code).child('players').child(auth.uid).exists()"
+            },
+            "finishedAt": {
+              ".write": "auth != null && !newData.exists() && root.child('rooms').child($code).child('players').child(auth.uid).exists()"
+            }
+          }
+        }
+      }
+    },
+    "friendCodes": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && !data.exists() && newData.val() === auth.uid"
+      }
+    },
+    "friends": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$friendId": {
+          ".write": "auth != null && (auth.uid === $uid || (auth.uid === $friendId && (!newData.exists() || root.child('friendCodes').child(newData.val()).val() === $uid)))",
+          ".validate": "newData.isString() && $uid !== $friendId"
+        }
+      }
+    },
+    "invites": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$fromId": {
+          ".write": "auth != null && ((auth.uid === $uid && !newData.exists()) || (auth.uid === $fromId && (!newData.exists() || root.child('friends').child($uid).child($fromId).exists())))"
+        }
+      }
+    }
+  }
+}

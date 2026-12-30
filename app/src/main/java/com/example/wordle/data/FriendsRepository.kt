@@ -13,9 +13,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.map
 
-// friendCodes/{kod}          -> kodun sahibi
-// friends/{kullanıcı}/{arkadaş} -> arkadaşlığı kuran kod
-// users/{kullanıcı}/profile  -> arkadaşların görebildiği isim ve kod
 class FriendsRepository {
 
     private val auth = FirebaseAuth.getInstance()
@@ -24,7 +21,6 @@ class FriendsRepository {
     private val myId: String get() = auth.currentUser?.uid.orEmpty()
     private val myName: String get() = auth.currentUser?.displayName.orEmpty()
 
-    // Arkadaş kodunu döner, ilk açılışta yeni kod oluşturur. Hata olursa null
     suspend fun getMyCode(): String? = try {
         val saved = root.child("users/$myId/profile/code").get().awaitResult()
             ?.getValue(String::class.java)
@@ -53,7 +49,6 @@ class FriendsRepository {
         }
     }
 
-    // Başarılıysa null, değilse hatanın türü döner
     suspend fun addFriend(code: String): FriendError? = try {
         val friendId = root.child("friendCodes/$code").get().awaitResult()
             ?.getValue(String::class.java)
@@ -63,7 +58,6 @@ class FriendsRepository {
             root.child("friends/$myId/$friendId").get().awaitResult()?.exists() == true ->
                 FriendError.ALREADY_ADDED
             else -> {
-                // İki tarafın listesi tek seferde yazılır
                 root.updateChildren(
                     mapOf<String, Any>(
                         "friends/$myId/$friendId" to code,
@@ -88,7 +82,6 @@ class FriendsRepository {
         )
     }
 
-    // Arkadaş listesini canlı dinler
     fun observeFriends(): Flow<List<Friend>> = observeFriendIds().map { ids ->
         ids.map { id -> Friend(id, loadName(id)) }.sortedBy { it.name.lowercase() }
     }

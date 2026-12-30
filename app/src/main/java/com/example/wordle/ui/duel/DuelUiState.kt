@@ -10,8 +10,7 @@ import com.example.wordle.model.GuessRow
 import com.example.wordle.model.LetterState
 import com.example.wordle.model.MatchScore
 
-// Maç normal bitmediğinde gösterilen bilgi
-enum class MatchNotice { OPPONENT_LEFT, DISCONNECTED, ABANDONED }
+enum class MatchNotice { OPPONENT_LEFT, OPPONENT_TIMEOUT, DISCONNECTED, ABANDONED }
 
 @Immutable
 data class DuelUiState(
@@ -23,16 +22,16 @@ data class DuelUiState(
     val opponentRows: List<GuessRow> = emptyList(),
     val keyStates: Map<Char, LetterState> = emptyMap(),
     @param:StringRes val message: Int? = null,
-    val result: DuelResult? = null, // raundun sonucu
+    val result: DuelResult? = null,
     val answer: String? = null,
     val round: Int = 1,
     val score: MatchScore = MatchScore(),
-    val matchResult: DuelResult? = null, // maç bittiyse dolu
+    val matchResult: DuelResult? = null,
     val isOpponentOffline: Boolean = false,
+    val secondsToWin: Int? = null,
     val showLeaveDialog: Boolean = false
 ) {
     val compactCells: Boolean get() = wordLength >= GameRules.COMPACT_FROM_LENGTH
-    // İki kelime de seçildiyse maç başlamıştır, bundan sonra çıkan kaybeder
     val isMatchActive: Boolean
         get() = when (phase) {
             DuelPhase.CHOOSE_WORD, DuelPhase.WAIT_WORD -> score.played > 0

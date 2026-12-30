@@ -28,7 +28,6 @@ class FriendsViewModel(
     private var listJob: Job? = null
     private var compareJob: Job? = null
 
-    // Arkadaşlar ekranı açılırken çağrılır, o anki kullanıcının verisini dinler
     fun load() {
         listJob?.cancel()
         compareJob?.cancel()
@@ -67,7 +66,6 @@ class FriendsViewModel(
         }
     }
 
-    // Seçilen arkadaşla oynanan düelloların sonucunu canlı dinler
     fun onFriendClick(friend: Friend) {
         compareJob?.cancel()
         _uiState.update { it.copy(selected = friend, versus = null, message = null) }

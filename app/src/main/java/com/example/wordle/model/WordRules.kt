@@ -6,7 +6,6 @@ object WordRules {
         val result = MutableList(guess.length) { LetterState.ABSENT }
         val remaining = mutableMapOf<Char, Int>()
 
-        // 1. tur: doğru yerdekiler (yeşil)
         for (i in guess.indices) {
             if (guess[i] == target[i]) {
                 result[i] = LetterState.CORRECT
@@ -15,7 +14,6 @@ object WordRules {
             }
         }
 
-        // 2. tur: kelimede var ama yeri yanlış (sarı)
         for (i in guess.indices) {
             if (result[i] == LetterState.CORRECT) continue
             val count = remaining[guess[i]] ?: 0
@@ -27,7 +25,6 @@ object WordRules {
         return result
     }
 
-    // Zor mod: yeşiller aynı yerde, sarılar tahminde en az bulundukları sayıda olmalı
     fun violatesHardMode(guess: String, previousRows: List<GuessRow>): Boolean {
         val required = mutableMapOf<Char, Int>()
 

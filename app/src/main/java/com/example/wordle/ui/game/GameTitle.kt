@@ -21,7 +21,6 @@ import com.example.wordle.model.LetterState
 private const val TITLE = "NUNIDLE"
 private val TITLE_STATES = listOf(LetterState.CORRECT, LetterState.PRESENT, LetterState.ABSENT)
 
-// Oyundaki kutularla yazılmış uygulama adı
 @Composable
 fun GameTitle(modifier: Modifier = Modifier) {
     Row(

@@ -20,6 +20,7 @@ import com.example.wordle.model.Room
 import com.example.wordle.model.RoomPlayer
 import com.example.wordle.model.WordRules
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -42,7 +43,9 @@ class DuelViewModel(
     private var observeJob: Job? = null
     private var checkJob: Job? = null
     private var connectionJob: Job? = null
-    private var wasDisconnected = false
+    private var countdownJob: Job? = null
+    private var isHidden = false
+    private var wasAway = false
     private var observedCode: String? = null
     private var settledUser: String? = null
 
@@ -51,10 +54,8 @@ class DuelViewModel(
     private val opponent: RoomPlayer?
         get() = room?.players?.firstOrNull { it.id != roomRepository.myId }
 
-    // Odaya girince kodu, çıkınca null gelir
     fun onRoomChange(code: String?) {
-        if (code != null && code == observedCode) return // ekran döndü, oda aynı
-        // Ben çıkmadan oda kapandıysa rakip ayrılmıştır
+        if (code != null && code == observedCode) return
         if (code == null) opponent?.let { onOpponentGone(it) }
         stop()
         observedCode = code ?: return
@@ -70,14 +71,15 @@ class DuelViewModel(
         observeJob?.cancel()
         checkJob?.cancel()
         connectionJob?.cancel()
-        wasDisconnected = false
+        countdownJob?.cancel()
+        countdownJob = null
+        wasAway = false
         observedCode = null
         room = null
         input = ""
         _uiState.value = DuelUiState()
     }
 
-    // Uygulama açılınca bir kez: yarım bırakılmış maç varsa kayıp yazılır
     fun onSignedIn() {
         val userId = roomRepository.myId
         if (settledUser == userId || room != null) return
@@ -88,27 +90,69 @@ class DuelViewModel(
     }
 
     private suspend fun onConnectionChange(isConnected: Boolean, code: String) {
-        if (!isConnected) {
-            if (_uiState.value.isMatchActive) wasDisconnected = true
-        } else if (wasDisconnected) {
-            // Geri döndüğümde rakip hâlâ odadaysa maç devam eder
-            val rival = opponent ?: return
-            if (roomRepository.isPlayerInRoom(code, rival.id)) wasDisconnected = false
+        if (isConnected) {
+            if (!isHidden) returnToMatch(code)
+        } else if (_uiState.value.isMatchActive) {
+            wasAway = true
+            updateCountdown()
         }
     }
 
-    // Maç bitmeden rakip gittiyse kazanırım. Bağlantısı kopup beklenen bensem kaybederim
+    fun onAppHidden() {
+        isHidden = true
+        markAway()
+    }
+
+    fun onAppVisible() {
+        if (!isHidden) return
+        isHidden = false
+        val code = observedCode ?: return
+        viewModelScope.launch { returnToMatch(code) }
+    }
+
+    private fun markAway() {
+        val code = observedCode ?: return
+        val player = me ?: return
+        if (!isHidden || opponent == null) return
+        if (_uiState.value.isMatchActive) wasAway = true
+        if (!player.isOffline) roomRepository.markOffline(code)
+        updateCountdown()
+    }
+
+    private suspend fun returnToMatch(code: String) {
+        if (roomRepository.markOnline(code) && opponent != null && !isHidden) wasAway = false
+        updateCountdown()
+    }
+
+    private fun updateCountdown() {
+        val isWaiting = _uiState.value.isMatchActive && opponent?.isOffline == true && !wasAway
+        if (!isWaiting) {
+            countdownJob?.cancel()
+            countdownJob = null
+            _uiState.value = _uiState.value.copy(secondsToWin = null)
+        } else if (countdownJob?.isActive != true) {
+            countdownJob = viewModelScope.launch {
+                for (seconds in RETURN_SECONDS downTo 1) {
+                    _uiState.value = _uiState.value.copy(secondsToWin = seconds)
+                    delay(1000)
+                }
+                opponent?.let { statsRepository.recordDuel(DuelResult.WIN, it.id) }
+                _notice.value = MatchNotice.OPPONENT_TIMEOUT
+                stop()
+            }
+        }
+    }
+
     private fun onOpponentGone(rival: RoomPlayer) {
         if (!_uiState.value.isMatchActive) return
-        val result = if (wasDisconnected) DuelResult.LOSE else DuelResult.WIN
+        val result = if (wasAway) DuelResult.LOSE else DuelResult.WIN
         statsRepository.recordDuel(result, rival.id)
         _notice.value =
-            if (wasDisconnected) MatchNotice.DISCONNECTED else MatchNotice.OPPONENT_LEFT
-        wasDisconnected = false
+            if (wasAway) MatchNotice.DISCONNECTED else MatchNotice.OPPONENT_LEFT
+        wasAway = false
         _uiState.value = DuelUiState()
     }
 
-    // Maç sürüyorsa çıkmadan önce sorar ve true döner
     fun onBackClick(): Boolean {
         val isActive = _uiState.value.isMatchActive
         if (isActive) _uiState.value = _uiState.value.copy(showLeaveDialog = true)
@@ -119,7 +163,6 @@ class DuelViewModel(
         _uiState.value = _uiState.value.copy(showLeaveDialog = false)
     }
 
-    // Maçı bırakan kaybeder. Rakip zaten bağlantısını kopardıysa bırakan odur
     fun onLeaveConfirm() {
         val rival = opponent
         if (rival != null && _uiState.value.isMatchActive) {
@@ -137,7 +180,6 @@ class DuelViewModel(
         val oldRival = opponent
         room = newRoom
         if (oldRival != null && opponent == null) onOpponentGone(oldRival)
-        // Rakip çıktıysa eski oyunun verisini temizle
         val hasOldData = me?.word != null || me?.score != null
         if (newRoom != null && opponent == null && hasOldData) {
             input = ""
@@ -153,7 +195,9 @@ class DuelViewModel(
             opponent?.let { statsRepository.markMatchStarted(it.id) }
         }
 
-        // Sonucu yalnızca maç gözümüzün önünde bittiyse, bir kez kaydet
+        markAway()
+        updateCountdown()
+
         val wasPlaying = oldPhase == DuelPhase.PLAYING || oldPhase == DuelPhase.WAIT_FINISH
         if (wasPlaying && state.phase == DuelPhase.FINISHED) {
             val result = state.matchResult ?: return
@@ -185,7 +229,6 @@ class DuelViewModel(
         checkJob = viewModelScope.launch {
             if (wordRepository.isValidWord(word, currentRoom.language)) {
                 input = ""
-                // Ekran, veritabanından gelen güncellemeyle yenilenir
                 _uiState.value = _uiState.value.copy(message = null)
                 send(currentRoom.code, word)
             } else {
@@ -205,7 +248,6 @@ class DuelViewModel(
         }
     }
 
-    // Maç bitmediyse sonraki raundu, bittiyse yeni maçı başlatır
     fun onNextRound() {
         val currentRoom = room ?: return
         val state = _uiState.value
@@ -217,7 +259,6 @@ class DuelViewModel(
         roomRepository.resetPlayers(currentRoom.code, currentRoom.players.map { it.id }, newScore)
     }
 
-    // Skoru, düğmeye basan oyuncu kendi altına yazar. En güncel olan geçerlidir
     private fun savedScore(player: RoomPlayer, rival: RoomPlayer): MatchScore =
         listOfNotNull(player.score, rival.score?.reversed())
             .maxWithOrNull(compareBy({ it.match }, { it.played }))
@@ -256,9 +297,9 @@ class DuelViewModel(
             score = score,
             matchResult = if (result != null && score.isOver) score.result else null,
             isOpponentOffline = rival.isOffline,
+            secondsToWin = _uiState.value.secondsToWin,
             showLeaveDialog = _uiState.value.showLeaveDialog
         )
-        // Maç bittiyse açık kalan çıkış penceresi kapanır
         _uiState.value =
             if (newState.isMatchActive) newState else newState.copy(showLeaveDialog = false)
     }
@@ -271,7 +312,6 @@ class DuelViewModel(
         else -> DuelPhase.FINISHED
     }
 
-    // Az denemede bulan kazanır, eşitlikte önce bitiren
     private fun resultOf(player: RoomPlayer, rival: RoomPlayer): DuelResult {
         val iSolved = player.guesses.lastOrNull() == rival.word
         val rivalSolved = rival.guesses.lastOrNull() == player.word
@@ -315,6 +355,8 @@ class DuelViewModel(
     }
 
     companion object {
+        private const val RETURN_SECONDS = 30
+
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val app = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY]!!

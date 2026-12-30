@@ -18,16 +18,13 @@ import kotlin.coroutines.resumeWithException
 
 class AuthRepository {
 
-    // Doğrulama maili telefonun dilinde gönderilir
     private val auth = FirebaseAuth.getInstance().apply { useAppLanguage() }
     private val users = FirebaseDatabase.getInstance().getReference("users")
 
-    // Giriş yapılmamışsa veya e-posta doğrulanmamışsa null döner
     fun currentUsername(): String? = auth.currentUser
         ?.takeIf { it.isEmailVerified }
         ?.let { user -> user.displayName ?: user.email?.substringBefore('@') ?: "" }
 
-    // Başarılıysa null, değilse hatanın türü döner
     suspend fun signIn(email: String, password: String): AuthError? = runAuth {
         auth.signInWithEmailAndPassword(email, password).awaitResult()
         val user = checkNotNull(auth.currentUser)
@@ -35,7 +32,6 @@ class AuthRepository {
             try {
                 user.sendEmailVerification().awaitResult()
             } catch (_: FirebaseException) {
-                // Kısa sürede çok istek atılırsa gönderilmez, önceki link hâlâ geçerli
             }
             auth.signOut()
             throw EmailNotVerifiedException()
@@ -74,7 +70,6 @@ class AuthRepository {
 
 private class EmailNotVerifiedException : Exception()
 
-// Firebase işlemini coroutine içinde beklemeyi sağlar
  suspend fun <T> Task<T>.awaitResult(): T? = suspendCancellableCoroutine { cont ->
     addOnCompleteListener { task ->
         if (task.isSuccessful) cont.resume(task.result)

@@ -26,6 +26,7 @@ import com.example.wordle.ui.auth.AuthViewModel
 import com.example.wordle.ui.duel.DuelScreen
 import com.example.wordle.ui.duel.DuelViewModel
 import com.example.wordle.ui.duel.LeaveMatchDialog
+import com.example.wordle.ui.duel.MatchNotice
 import com.example.wordle.ui.duel.MatchNoticeDialog
 import com.example.wordle.ui.friends.CompareScreen
 import com.example.wordle.ui.friends.FriendsScreen
@@ -62,9 +63,18 @@ class MainActivity : ComponentActivity() {
     private val inviteViewModel: InviteViewModel by viewModels { InviteViewModel.Factory }
     private val viewModel: GameViewModel by viewModels { GameViewModel.Factory }
 
-    // Yazılar, ayarlarda seçilen uygulama dilinden yüklenir
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(AppLanguageStore.wrap(newBase))
+    }
+
+    override fun onStart() {
+        super.onStart()
+        duelViewModel.onAppVisible()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (!isChangingConfigurations) duelViewModel.onAppHidden()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -83,9 +93,7 @@ class MainActivity : ComponentActivity() {
             val settings by viewModel.settings.collectAsStateWithLifecycle()
             val isDarkTheme = settings.darkTheme ?: isSystemInDarkTheme()
             val username = authState.signedInAs
-            // Giriş yapılmadıysa null, yani giriş ekranı
             val currentScreen = if (username == null) null else roomState.screen
-            // Dökülen harfler yalnızca ana menüde görünür
             val showLetters = currentScreen == AppScreen.MENU
 
             LaunchedEffect(roomState.room?.code) {
@@ -97,9 +105,12 @@ class MainActivity : ComponentActivity() {
                 if (username != null) duelViewModel.onSignedIn()
             }
 
-            // Bekleme odasından çıkınca gönderilen davetler geri çekilir
             LaunchedEffect(roomState.screen) {
                 if (roomState.screen != AppScreen.LOBBY) inviteViewModel.onLobbyClosed()
+            }
+
+            LaunchedEffect(matchNotice) {
+                if (matchNotice == MatchNotice.OPPONENT_TIMEOUT) roomViewModel.onBack()
             }
 
             BackHandler(enabled = username != null && roomState.screen != AppScreen.MENU) {
@@ -111,7 +122,6 @@ class MainActivity : ComponentActivity() {
                 if (!isHandled) roomViewModel.onBack()
             }
 
-            // Yolculukta önce haritaya, haritadan menüye dönülür
             val onJourneyBack = { if (!journeyViewModel.onBack()) roomViewModel.onBack() }
 
             val onDuelBack = { if (!duelViewModel.onBackClick()) roomViewModel.onBack() }
@@ -290,7 +300,6 @@ class MainActivity : ComponentActivity() {
                         )
                     }
 
-                    // Zaten bir odadaysam davet penceresi çıkmaz
                     val invite = inviteState.incoming
                     if (invite != null && roomState.room == null && !roomState.isLoading) {
                         IncomingInviteDialog(
@@ -336,7 +345,6 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    // WhatsApp gibi uygulamaların listelendiği paylaşma penceresini açar
     private fun shareText(text: String) {
         val intent = Intent(Intent.ACTION_SEND)
             .setType("text/plain")

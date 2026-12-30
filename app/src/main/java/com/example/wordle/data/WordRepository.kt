@@ -40,7 +40,7 @@ class WordRepository(private val context: Context) {
         return context.assets.open(fileName).bufferedReader().useLines { lines ->
             lines
                 .mapNotNull { extractWord(it) }
-                .filter { it[0].isLowerCase() } // özel isimleri ele
+                .filter { it[0].isLowerCase() }
                 .map { normalize(it, locale) }
                 .filter { word -> word.length in lengthRange && word.all { it in language.alphabet } }
                 .toSet()
@@ -49,7 +49,6 @@ class WordRepository(private val context: Context) {
         }
     }
 
-    // "kitap, -bı" → "kitap", "kitap -bı" → "kitap", "ad koymak" → null (deyim)
     private fun extractWord(line: String): String? {
         val parts = line.substringBefore(',').trim().split(' ', '\t').filter { it.isNotEmpty() }
         return when {
@@ -59,14 +58,12 @@ class WordRepository(private val context: Context) {
         }
     }
 
-    // â, î, û gibi şapkalı harfleri sadeleştirip dilin kurallarıyla büyük harfe çevirir
     private fun normalize(word: String, locale: Locale): String =
         word.replace('â', 'a')
             .replace('î', 'i')
             .replace('û', 'u')
             .uppercase(locale)
 
-    // Önce yaygın kelimelerden seçer; o uzunlukta yoksa kontrol listesine döner
     suspend fun randomWord(language: GameLanguage, length: Int): String {
         val data = loadWords(language)
         val answers = data.answers[length].orEmpty()

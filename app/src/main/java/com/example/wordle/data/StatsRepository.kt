@@ -16,9 +16,6 @@ import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 
-// users/{kullanıcı}/stats            -> genel istatistik
-// users/{kullanıcı}/versus/{rakip}   -> yalnızca o rakibe karşı oynanan düellolar
-// users/{kullanıcı}/activeMatch      -> süren maçtaki rakip, maç bitince silinir
 class StatsRepository {
 
     private val auth = FirebaseAuth.getInstance()
@@ -41,7 +38,6 @@ class StatsRepository {
         statsRef()?.updateChildren(changes)
     }
 
-    // Düello hem genel istatistiğe hem de rakiple olan geçmişe yazılır
     fun recordDuel(result: DuelResult, opponentId: String) {
         val field = when (result) {
             DuelResult.WIN -> "won"
@@ -63,7 +59,6 @@ class StatsRepository {
         userRef()?.child("activeMatch")?.setValue(opponentId)
     }
 
-    // Uygulama maç sürerken kapatıldıysa o maçı kayıp yazar ve true döner
     suspend fun settleAbandonedMatch(): Boolean = try {
         val opponentId = userRef()?.child("activeMatch")?.get()?.awaitResult()
             ?.getValue(String::class.java)

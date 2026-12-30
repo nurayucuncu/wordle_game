@@ -6,10 +6,10 @@ import androidx.compose.runtime.Immutable
 data class RoomPlayer(
     val id: String,
     val name: String,
-    val word: String? = null, // rakibi için seçtiği gizli kelime
+    val word: String? = null,
     val guesses: List<String> = emptyList(),
     val finishedAt: Long? = null,
-    val score: MatchScore? = null, // maçın skoru, bu oyuncunun gözünden
+    val score: MatchScore? = null,
     val isOffline: Boolean = false
 )
 

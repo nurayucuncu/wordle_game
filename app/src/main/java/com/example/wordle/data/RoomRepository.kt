@@ -8,6 +8,7 @@ import com.example.wordle.model.RoomPlayer
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
+import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ServerValue
 import com.google.firebase.database.ValueEventListener
@@ -24,7 +25,6 @@ class RoomRepository {
     val myId: String get() = auth.currentUser?.uid.orEmpty()
     private val myName: String get() = auth.currentUser?.displayName.orEmpty()
 
-    // Oda kodunu döner, kurulamazsa null
     suspend fun createRoom(language: GameLanguage, wordLength: Int): String? = try {
         val code = findFreeCode()
         rooms.child(code).setValue(
@@ -42,7 +42,6 @@ class RoomRepository {
         null
     }
 
-    // Başarılıysa null, değilse hatanın türü döner
     suspend fun joinRoom(code: String): RoomError? = try {
         val room = rooms.child(code).get().awaitResult()?.toRoom(code)
         when {
@@ -60,7 +59,6 @@ class RoomRepository {
         RoomError.CONNECTION
     }
 
-    // Odadaki her değişikliği canlı iletir, oda silinirse null gelir
     fun observeRoom(code: String): Flow<Room?> = callbackFlow {
         val ref = rooms.child(code)
         val listener = object : ValueEventListener {
@@ -76,18 +74,13 @@ class RoomRepository {
         awaitClose { ref.removeEventListener(listener) }
     }
 
-    // Bağlantı durumunu izler. Bağlantı koparsa "offline" işaretini Firebase sunucusu koyar,
-    // böylece uygulama kapansa bile rakip bunu görür
     fun observeConnection(code: String): Flow<Boolean> = callbackFlow {
-        val offline = rooms.child(code).child("players").child(myId).child("offline")
+        val offline = offlineRef(code)
         val connection = FirebaseDatabase.getInstance().getReference(".info/connected")
         val listener = object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 val isConnected = snapshot.getValue(Boolean::class.java) == true
-                if (isConnected) {
-                    offline.onDisconnect().setValue(true)
-                    offline.removeValue()
-                }
+                if (isConnected) offline.onDisconnect().setValue(true)
                 trySend(isConnected)
             }
 
@@ -102,13 +95,21 @@ class RoomRepository {
         }
     }
 
-    suspend fun isPlayerInRoom(code: String, playerId: String): Boolean = try {
-        rooms.child(code).child("players").child(playerId).get().awaitResult()?.exists() == true
+    fun markOffline(code: String) {
+        offlineRef(code).setValue(true)
+    }
+
+    suspend fun markOnline(code: String): Boolean = try {
+        offlineRef(code).removeValue().awaitResult()
+        true
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
         false
     }
+
+    private fun offlineRef(code: String): DatabaseReference =
+        rooms.child(code).child("players").child(myId).child("offline")
 
     fun setWord(code: String, word: String) {
         rooms.child(code).child("players").child(myId).child("word").setValue(word)
@@ -120,7 +121,6 @@ class RoomRepository {
         rooms.child(code).child("players").child(myId).updateChildren(changes)
     }
 
-    // Yeni raund için kelimeleri ve tahminleri temizler, skoru da aynı anda yazar
     fun resetPlayers(code: String, playerIds: List<String>, score: MatchScore?) {
         val changes = mutableMapOf<String, Any?>()
         playerIds.forEach { id ->
@@ -134,7 +134,6 @@ class RoomRepository {
         rooms.child(code).child("players").updateChildren(changes)
     }
 
-    // Odayı kuran çıkarsa oda silinir, diğer oyuncu çıkarsa sadece kendisi silinir
     suspend fun leaveRoom(code: String) {
         try {
             val room = rooms.child(code)
@@ -144,7 +143,6 @@ class RoomRepository {
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            // Bağlantı yoksa yapacak bir şey yok
         }
     }
 

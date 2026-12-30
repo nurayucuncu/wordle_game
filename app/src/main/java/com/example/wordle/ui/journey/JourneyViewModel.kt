@@ -26,7 +26,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Locale
 
-// Her bilinen kelimede harf sayısı bir artar, bilinemezse yolculuk baştan başlar
 class JourneyViewModel(
     private val journeyRepository: JourneyRepository,
     private val wordRepository: WordRepository,
@@ -43,7 +42,6 @@ class JourneyViewModel(
     private var currentInput = ""
     private var job: Job? = null
 
-    // Ekran açılırken çağrılır
     fun load(hardMode: Boolean) {
         this.hardMode = hardMode
         val isSameUser = userId == journeyRepository.myId
@@ -73,11 +71,10 @@ class JourneyViewModel(
     fun onLanguageChange(language: GameLanguage) {
         val state = _uiState.value
         if (!state.canChangeLanguage || language == state.language) return
-        targetWord = "" // yarım kalan kelime eski dildeydi
+        targetWord = ""
         _uiState.update { it.copy(language = language, hasOpenLevel = false) }
     }
 
-    // Oyundan yolculuk haritasına döner. Zaten haritadaysa false döner
     fun onBack(): Boolean {
         val state = _uiState.value
         val level = when (state.phase) {
@@ -96,7 +93,6 @@ class JourneyViewModel(
 
     fun onRestartDismiss() = _uiState.update { it.copy(showRestartDialog = false) }
 
-    // Birinci seviyeye döner, rekor silinmez
     fun onRestartConfirm() {
         val state = _uiState.value
         journeyRepository.save(1, state.best, state.language)
@@ -114,7 +110,6 @@ class JourneyViewModel(
         )
     }
 
-    // Başla, sonraki seviye ve baştan başla düğmeleri
     fun onPlay() {
         val state = _uiState.value
         val level = when (state.phase) {
@@ -123,7 +118,6 @@ class JourneyViewModel(
             JourneyPhase.FAILED, JourneyPhase.COMPLETED -> 1
             JourneyPhase.LOADING, JourneyPhase.PLAYING -> return
         }
-        // Yarım kalan seviye varsa kaldığı yerden devam eder
         val isResuming = state.phase == JourneyPhase.START && targetWord.isNotEmpty()
         if (!isResuming) {
             targetWord = ""

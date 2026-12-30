@@ -2,7 +2,6 @@ package com.example.wordle.model
 
 import androidx.compose.runtime.Immutable
 
-// İki arkadaşın yalnızca birbirine karşı oynadığı düellolar (benim tarafımdan)
 @Immutable
 data class VersusStats(
     val played: Int = 0,

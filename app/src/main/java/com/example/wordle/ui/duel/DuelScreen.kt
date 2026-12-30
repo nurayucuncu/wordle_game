@@ -62,9 +62,12 @@ fun DuelScreen(
 
         MatchInfo(uiState = uiState)
         if (uiState.isOpponentOffline) {
+            val seconds = uiState.secondsToWin
             Text(
-                stringResource(R.string.forfeit_offline, uiState.opponentName),
-                color = MaterialTheme.colorScheme.error
+                if (seconds == null) stringResource(R.string.forfeit_offline, uiState.opponentName)
+                else stringResource(R.string.forfeit_countdown, uiState.opponentName, seconds),
+                color = MaterialTheme.colorScheme.error,
+                textAlign = TextAlign.Center
             )
         }
         DuelStatus(uiState = uiState)
@@ -94,7 +97,6 @@ fun DuelScreen(
     }
 }
 
-// Maçın skoru ve maç bittiyse kazanan
 @Composable
 private fun MatchInfo(uiState: DuelUiState, modifier: Modifier = Modifier) {
     val name = uiState.opponentName
@@ -135,7 +137,6 @@ private fun DuelStatus(uiState: DuelUiState, modifier: Modifier = Modifier) {
         }
     }
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        // Maç bittiyse kazananı MatchInfo yazar
         text?.takeIf { uiState.matchResult == null }?.let {
             Text(it, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
         }
@@ -143,7 +144,6 @@ private fun DuelStatus(uiState: DuelUiState, modifier: Modifier = Modifier) {
     }
 }
 
-// Rakibin tahminleri: sadece renkler, harfler yok
 @Composable
 private fun OpponentProgress(rows: List<GuessRow>, modifier: Modifier = Modifier) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {

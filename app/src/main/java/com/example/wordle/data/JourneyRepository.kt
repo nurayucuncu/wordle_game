@@ -7,7 +7,6 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.FirebaseDatabase
 import kotlinx.coroutines.CancellationException
 
-// Yolculuktaki seviye ve rekor users/{kullanıcı}/journey altında durur
 class JourneyRepository {
 
     private val auth = FirebaseAuth.getInstance()
@@ -15,7 +14,6 @@ class JourneyRepository {
 
     val myId: String get() = auth.currentUser?.uid.orEmpty()
 
-    // Okunamazsa null döner
     suspend fun load(): JourneyProgress? = try {
         val data = users.child(myId).child("journey").get().awaitResult()
         val languageName = data?.child("language")?.getValue(String::class.java)

@@ -109,7 +109,6 @@ fun CompareScreen(
     }
 }
 
-// Kazanılan düello sayıları: ben solda, arkadaşım sağda
 @Composable
 private fun ScoreRow(friendName: String, versus: VersusStats) {
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -129,7 +128,6 @@ private fun ScoreRow(friendName: String, versus: VersusStats) {
     }
 }
 
-// Önde olan taraf renkli yazılır
 @Composable
 private fun ScoreItem(
     name: String,

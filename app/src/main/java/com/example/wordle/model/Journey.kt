@@ -3,7 +3,6 @@ package com.example.wordle.model
 import androidx.compose.runtime.Immutable
 
 object JourneyRules {
-    // İlk seviye 3, son seviye 11 harflidir
     const val LAST_LEVEL = GameRules.MAX_WORD_LENGTH - GameRules.MIN_WORD_LENGTH + 1
 
     fun wordLength(level: Int): Int = GameRules.MIN_WORD_LENGTH + level - 1
@@ -11,8 +10,8 @@ object JourneyRules {
 
 @Immutable
 data class JourneyProgress(
-    val level: Int = 1, // oynanacak seviye
-    val best: Int = 0, // geçilen en yüksek seviye
+    val level: Int = 1,
+    val best: Int = 0,
     val language: GameLanguage? = null
 )
 

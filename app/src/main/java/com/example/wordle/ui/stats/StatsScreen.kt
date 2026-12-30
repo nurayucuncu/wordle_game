@@ -83,7 +83,6 @@ fun StatsScreen(
     }
 }
 
-// Bölümleri arka plandan ayıran yuvarlak köşeli kutu
 @Composable
 fun StatsPanel(
     modifier: Modifier = Modifier,

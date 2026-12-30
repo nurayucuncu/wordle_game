@@ -11,7 +11,6 @@ import androidx.compose.animation.togetherWith
 private const val ENTER_DURATION = 280
 private const val EXIT_DURATION = 150
 
-// İleri gidince yeni ekran sağdan, geri dönünce soldan kayarak gelir
 fun screenTransition(from: AppScreen?, to: AppScreen?): ContentTransform {
     val direction = if (depthOf(to) >= depthOf(from)) 1 else -1
     val enter = slideInHorizontally(tween(ENTER_DURATION)) { width -> direction * width / 4 } +
@@ -21,7 +20,6 @@ fun screenTransition(from: AppScreen?, to: AppScreen?): ContentTransform {
     return enter togetherWith exit
 }
 
-// Ekranın menüye göre ne kadar içeride olduğu, null giriş ekranıdır
 private fun depthOf(screen: AppScreen?): Int = when (screen) {
     null -> 0
     AppScreen.MENU -> 1

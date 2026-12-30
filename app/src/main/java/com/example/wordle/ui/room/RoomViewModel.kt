@@ -82,7 +82,6 @@ class RoomViewModel(
         }
     }
 
-    // Kabul edilen davetteki odaya katılır, hata olursa Odaya Katıl ekranında görünür
     fun onJoinInvite(code: String) {
         if (_uiState.value.isLoading) return
         openScreen(AppScreen.JOIN)
@@ -115,7 +114,6 @@ class RoomViewModel(
         }
     }
 
-    // Menüye döner, odadaysa odadan da çıkar. Karşılaştırmadan arkadaş listesine dönülür
     fun onBack() {
         if (_uiState.value.screen == AppScreen.COMPARE) {
             openScreen(AppScreen.FRIENDS)

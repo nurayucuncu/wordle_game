@@ -7,7 +7,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.example.wordle.R
 
-// Maç bitmeden çıkmak isteyene sonucu söyler
 @Composable
 fun LeaveMatchDialog(uiState: DuelUiState, onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
@@ -33,7 +32,7 @@ fun LeaveMatchDialog(uiState: DuelUiState, onConfirm: () -> Unit, onDismiss: () 
 @Composable
 fun MatchNoticeDialog(notice: MatchNotice, onDismiss: () -> Unit) {
     val text = when (notice) {
-        MatchNotice.OPPONENT_LEFT -> R.string.forfeit_opponent_left
+        MatchNotice.OPPONENT_LEFT, MatchNotice.OPPONENT_TIMEOUT -> R.string.forfeit_opponent_left
         MatchNotice.DISCONNECTED -> R.string.forfeit_disconnected
         MatchNotice.ABANDONED -> R.string.forfeit_abandoned
     }

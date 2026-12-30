@@ -25,7 +25,6 @@ class InviteViewModel(
 
     private var job: Job? = null
 
-    // Giriş yapılınca davetleri ve arkadaş listesini dinlemeye başlar
     fun onUserChange(isSignedIn: Boolean) {
         job?.cancel()
         _uiState.update { it.copy(friends = emptyList(), incoming = null) }
@@ -47,13 +46,11 @@ class InviteViewModel(
         _uiState.update { it.copy(invitedIds = it.invitedIds + friend.id) }
     }
 
-    // Odadan çıkınca ya da rakip gelince bekleyen davetler geri çekilir
     fun onLobbyClosed() {
         _uiState.value.invitedIds.forEach { inviteRepository.withdraw(it) }
         _uiState.update { it.copy(invitedIds = emptySet()) }
     }
 
-    // Gelen davet kabul de edilse reddedilse de silinir
     fun onIncomingDismiss() {
         _uiState.value.incoming?.let { inviteRepository.dismiss(it) }
         _uiState.update { it.copy(incoming = null) }

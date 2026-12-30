@@ -65,8 +65,6 @@ fun GuessGrid(rows: List<GuessRow>, compact: Boolean, modifier: Modifier = Modif
     }
 }
 
-// Harf yazılınca kutu hafifçe büyüyüp yerine oturur.
-// Tahmin gönderilince dönerek rengini gösterir, harfler sırayla açılır.
 @Composable
 private fun LetterBox(
     cell: LetterCell,
@@ -99,7 +97,6 @@ private fun LetterBox(
             .graphicsLayer {
                 rotationX = if (rotation > 90f) rotation - 180f else rotation
                 cameraDistance = 12f * density
-                // 0'dan 1'e giderken önce büyür, sonra eski boyuna döner
                 val scale = 1f + POP_SCALE * sin(pop * PI.toFloat())
                 scaleX = scale
                 scaleY = scale

@@ -16,7 +16,6 @@ data class PlayerStats(
     val singleWinRate: Int
         get() = if (singlePlayed == 0) 0 else singleWon * 100 / singlePlayed
 
-    // Dağılım grafiğindeki çubukların uzunluğu (0 ile 1 arasında)
     val guessFractions: List<Float>
         get() {
             val max = guessCounts.maxOrNull() ?: 0

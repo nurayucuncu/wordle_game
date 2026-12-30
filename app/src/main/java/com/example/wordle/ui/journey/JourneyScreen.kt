@@ -218,7 +218,6 @@ private fun JourneyResult(uiState: JourneyUiState) {
     }
 }
 
-// Seviye haritası: her daire o seviyedeki harf sayısını gösterir
 @Composable
 private fun JourneySteps(steps: List<JourneyStep>, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme

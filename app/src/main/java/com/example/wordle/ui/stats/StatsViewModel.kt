@@ -22,7 +22,6 @@ class StatsViewModel(
 
     private var job: Job? = null
 
-    // İstatistik ekranı açılırken çağrılır, o anki kullanıcının verisini dinler
     fun load() {
         job?.cancel()
         _uiState.value = PlayerStats()

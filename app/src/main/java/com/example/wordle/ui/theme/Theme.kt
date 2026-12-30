@@ -55,7 +55,6 @@ fun WordleTheme(
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
-            // Saat ve pil simgeleri seçilen temada da okunabilsin
             (view.context as? Activity)?.window?.let { window ->
                 WindowCompat.getInsetsController(window, view).apply {
                     isAppearanceLightStatusBars = !darkTheme

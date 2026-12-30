@@ -2,7 +2,6 @@ package com.example.wordle.model
 
 import androidx.compose.runtime.Immutable
 
-// Bir maçın raund skoru. match, odadaki kaçıncı maç olduğudur
 @Immutable
 data class MatchScore(
     val match: Int = 1,
@@ -12,7 +11,6 @@ data class MatchScore(
 ) {
     val played: Int get() = won + lost + draw
 
-    // 2 raund alan kazanır, en fazla 3 raund oynanır
     val isOver: Boolean
         get() = won == WINS_NEEDED || lost == WINS_NEEDED || played == TOTAL_ROUNDS
 
@@ -29,7 +27,6 @@ data class MatchScore(
         DuelResult.DRAW -> copy(draw = draw + 1)
     }
 
-    // Aynı skorun rakibin gözünden hali
     fun reversed(): MatchScore = copy(won = lost, lost = won)
 
     companion object {

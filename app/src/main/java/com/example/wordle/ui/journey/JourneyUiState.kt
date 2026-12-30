@@ -21,7 +21,7 @@ data class JourneyUiState(
     val level: Int = 1,
     val best: Int = 0,
     val isNewRecord: Boolean = false,
-    val hasOpenLevel: Boolean = false, // yarım bırakılan seviye var mı
+    val hasOpenLevel: Boolean = false,
     val showRestartDialog: Boolean = false,
     val rows: List<GuessRow> = emptyList(),
     val keyStates: Map<Char, LetterState> = emptyMap(),
@@ -34,7 +34,6 @@ data class JourneyUiState(
     val canContinue: Boolean get() = level > 1 || hasOpenLevel
     val canRestart: Boolean get() = level > 1
 
-    // Yolculuk ortasında dil değişmez
     val canChangeLanguage: Boolean get() = level == 1
 
     val steps: List<JourneyStep>
